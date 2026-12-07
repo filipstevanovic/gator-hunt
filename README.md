@@ -69,3 +69,7 @@ Covers the parts that don't need a display or a GPU: alligator movement, spawn-r
 LibGDX's `SpriteBatch` draws bottom-left-origin, Y-up by default, while the original game (and its input/collision code) was written top-left-origin, Y-down, like most 2D screen/AWT code. Rather than fight that with a flipped camera (which would also flip `BitmapFont` text upside down, since font layout assumes Y-up), every draw call converts coordinates explicitly — see `Alligator.draw()`. Input and collision detection were left as-is in Y-down space, since `Gdx.input.getX()/getY()` already use that convention.
 
 Shooting is handled through LibGDX's `InputProcessor.touchDown()` callback rather than polling `Gdx.input.isTouched()` once per frame. Polling only sees the touch state at the instant each frame happens to check it, so a quick tap can begin and end between two polls and never get registered; `touchDown()` is queued by LibGDX and guaranteed to fire for every touch, regardless of frame timing. This was a real, reproducible problem on a physical device (a Huawei P30 Pro) before the fix — confirmed by sending spaced taps via `adb shell input tap` and comparing against the `SHOTS FIRED` counter.
+
+---
+
+Built by [Filip Stevanović](https://fstevanovic.com).
